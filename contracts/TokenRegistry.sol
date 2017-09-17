@@ -24,25 +24,35 @@ import "zeppelin-solidity/contracts/ownership/Ownable.sol";
 /// @author Daniel Wang - <daniel@loopring.org>.
 contract TokenRegistry is Ownable {
 
-    address[] public tokenAddresses;
+    address[] public tokens;
 
-    function registerToken(address _token) public onlyOwner {
-        tokenAddresses.push(_token);
+    function registerToken(address _token)
+        public
+        onlyOwner {
+        tokens.push(_token);
     }
 
-    function unregisterToken(address _token) public onlyOwner {
-        for (uint i = 0; i < tokenAddresses.length; i++) {
-            if (tokenAddresses[i] == _token) {
-                tokenAddresses[i] == tokenAddresses[tokenAddresses.length - 1];
-                tokenAddresses.length -= 1;
+    function unregisterToken(address _token)
+        public
+        onlyOwner {
+
+        for (uint i = 0; i < tokens.length; i++) {
+            if (tokens[i] == _token) {
+                tokens[i] == tokens[tokens.length - 1];
+                tokens.length -= 1;
             }
         }
     }
 
-    function isTokenRegistered(address _token) public constant returns (bool) {
-        for (uint i = 0; i < tokenAddresses.length; i++) {
-            if (tokenAddresses[i] == _token)
+    function isTokenRegistered(address _token)
+        public
+        constant
+        returns (bool) {
+
+        for (uint i = 0; i < tokens.length; i++) {
+            if (tokens[i] == _token) {
                 return true;
+            }
         }
         return false;
     }
