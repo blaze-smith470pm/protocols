@@ -35,12 +35,11 @@ contract DummyAgency {
     }
 
     function registerToken(
-        address addr,
-        string  symbol
+        address addr
         )
         external
     {
-        ITokenRegistry(tokenRegistryAddress).registerToken(addr, symbol);
+        ITokenRegistry(tokenRegistryAddress).registerToken(addr);
     }
 
     function unregisterToken(
