@@ -44,6 +44,5 @@ contract IOrderBook {
         uint[5] uintArray, // amountS, amountB, validSince, validUntil, lrcFeeAmount
         bool allOrNone
     )
-        external
-        returns (bytes32);
+        external;
 }
