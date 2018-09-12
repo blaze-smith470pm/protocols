@@ -55,7 +55,7 @@ library ExchangeDeserializer {
 
     /// @dev Submit a order-ring for validation and settlement.
     function deserialize(
-        Data.Context ctx,
+        address lrcTokenAddress,
         bytes data
         )
         internal
@@ -94,7 +94,7 @@ library ExchangeDeserializer {
         inputs.spendableList = new Data.Spendable[](encodeSpecs.spendableListSize());
 
         return inputToStructedData(
-            ctx,
+            lrcTokenAddress,
             miningSpec,
             orderSpecs,
             ringSpecs,
@@ -103,7 +103,7 @@ library ExchangeDeserializer {
     }
 
     function inputToStructedData(
-        Data.Context ctx,
+        address lrcTokenAddress,
         uint16 miningSpec,
         uint16[] orderSpecs,
         uint8[][] ringSpecs,
@@ -125,7 +125,7 @@ library ExchangeDeserializer {
             address(0x0)  // interceptor
         );
 
-        Data.Order[] memory orders = orderSpecs.assembleOrders(ctx, inputs);
+        Data.Order[] memory orders = orderSpecs.assembleOrders(lrcTokenAddress, inputs);
         Data.Ring[] memory rings = ringSpecs.assembleRings(orders);
 
         return (mining, orders, rings);
