@@ -27,6 +27,10 @@ contract IFeeHolder {
     function batchAddFeeBalances(bytes32[] batch)
         external;
 
+    function withdrawTax(address token, uint value)
+        external
+        returns (bool success);
+
     function withdrawToken(address token, uint value)
         external
         returns (bool success);
