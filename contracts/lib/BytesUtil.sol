@@ -52,7 +52,18 @@ library BytesUtil {
         pure
         returns (address)
     {
-        return address(bytesToUintX(b, offset, 20));
+        return address(bytesToUintX(b, offset, 20) & 0x00FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF);
+    }
+
+    function bytesToUint16(
+        bytes b,
+        uint offset
+        )
+        internal
+        pure
+        returns (uint16)
+    {
+        return uint16(bytesToUintX(b, offset, 2) & 0xFFFF);
     }
 
     function bytesToUintX(
@@ -60,7 +71,7 @@ library BytesUtil {
         uint offset,
         uint numBytes
         )
-        internal
+        private
         pure
         returns (uint data)
     {
