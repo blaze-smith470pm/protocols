@@ -16,11 +16,14 @@
 */
 pragma solidity 0.5.2;
 
-import "./exchange/IStakeQuery.sol";
+import "./exchange/IManagingOperations.sol";
 
 
 /// @title IExchange
 /// @author Brecht Devos - <brecht@loopring.org>
 /// @author Daniel Wang  - <daniel@loopring.org>
-contract IExchange is IStakeQuery {
+
+/// Inheritance: IManagingBlocks -> IManagingAccounts -> IManagingTokens -> IManagingDeposits ->
+/// IManagingWithdrawals -> IManagingStakes -> IManagingOperations
+contract IExchange is IManagingOperations {
 }
