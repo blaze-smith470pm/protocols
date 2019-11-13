@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+http://github.com/Loopring/protocol.git"
+    "url": "git+http://github.com/Loopring/protocols.git"
   },
   "watch": {
     "compile": {
