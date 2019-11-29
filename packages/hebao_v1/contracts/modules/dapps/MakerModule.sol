@@ -16,10 +16,17 @@
 */
 pragma solidity ^0.5.11;
 
-import "../../base/MetaTxModule.sol";
+import "../security/SecurityModule.sol";
 
 
 /// @title MakerModule
-contract MakerModule is MetaTxModule
+contract MakerModule is SecurityModule
 {
+    constructor(
+        SecurityStore _securityStore
+        )
+        public
+        SecurityModule(_securityStore)
+    {
+    }
 }
