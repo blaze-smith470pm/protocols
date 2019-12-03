@@ -20,7 +20,11 @@ import "./BaseVault.sol";
 
 contract VaultFactory
 {
-    event VaultCreated(address indexed vault, uint numOwners, uint requirement);
+    event VaultCreated(
+        address indexed vault,
+        uint    numOwners,
+        uint    requirement
+    );
 
     function createVault(
         address[] calldata owners,
