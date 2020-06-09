@@ -49,7 +49,7 @@ contract KyberNetworkPriceOracle is PriceOracle
         kyber = _kyber;
     }
 
-    function tokenPrice(address token, uint amount)
+    function tokenValue(address token, uint amount)
         public
         view
         override
